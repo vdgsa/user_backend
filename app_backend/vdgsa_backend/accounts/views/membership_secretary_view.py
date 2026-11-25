@@ -220,6 +220,8 @@ class AllUsersSpreadsheetView(LoginRequiredMixin, UserPassesTestMixin, View):
                 'Notes': user.notes,
 
                 'Do Not Email': user.do_not_email,
+                'Receives Paper Mail': self._format_bool(
+                    user.receives_paper_mail),
                 'Include Name in Membership Directory': self._format_bool(
                     user.include_name_in_membership_directory),
                 'Include Email in Membership Directory': self._format_bool(

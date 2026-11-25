@@ -157,6 +157,15 @@
     {{form.do_not_email.errors}}
   </div>
 
+
+  <div class="form-check">
+    <label class="no-physical-mailings-label">
+      Do not send me physical mail for newsletter and membership directory (available via email? website?) 
+    </label>
+    {{form.receives_paper_mail | add_classes:"form-check-input"}}
+    {{form.receives_paper_mail.errors}}
+  </div>
+
   <div class="mt-2">
     Include the following in the <b>membership directory</b>
     (available only to members):
