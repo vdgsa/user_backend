@@ -51,7 +51,7 @@ class UserProfileForm(ModelForm):
             'commercial_description',
 
             'do_not_email',
-            'receives_paper_mail',
+            'do_not_send_paper_mail',
 
             'include_name_in_membership_directory',
             'include_email_in_membership_directory',
