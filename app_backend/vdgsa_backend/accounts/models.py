@@ -60,7 +60,7 @@ class User(AbstractUser):
     commercial_description = models.CharField(max_length=50, blank=True)
 
     do_not_email = models.BooleanField(default=False)
-    receives_paper_mail = models.BooleanField(default=True)
+    do_not_send_paper_mail = models.BooleanField(default=False)
 
     include_name_in_membership_directory = models.BooleanField(default=True)
     include_email_in_membership_directory = models.BooleanField(default=True)
