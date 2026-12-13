@@ -18,11 +18,6 @@ class Migration(migrations.Migration):
             field=models.BooleanField(default=False),
         ),
         migrations.AddField(
-                    model_name='user',
-                    name='do_not_send_paper_mail',
-                    field=models.BooleanField(default=False),
-                ),
-        migrations.AddField(
             model_name='user',
             name='is_remote_teacher',
             field=models.BooleanField(default=False),
