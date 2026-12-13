@@ -3,22 +3,26 @@ from typing import Any, List, Union
 from django.contrib.auth.models import Permission
 from django.test import LiveServerTestCase
 from selenium.common.exceptions import NoSuchElementException  # type: ignore
+from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains  # type: ignore
-from selenium.webdriver.firefox.webdriver import WebDriver  # type: ignore
+# from selenium.webdriver.firefox.webdriver import WebDriver  # type: ignore
 from selenium.webdriver.support import expected_conditions as EC  # type: ignore
 from selenium.webdriver.support.wait import WebDriverWait  # type: ignore
 
 from vdgsa_backend.accounts.models import User
 
+import logging
+logging.getLogger('selenium').setLevel(logging.DEBUG)
+logging.basicConfig(level=logging.DEBUG)
 
 class SeleniumTestCaseBase(LiveServerTestCase):
-    selenium: WebDriver
+    selenium: webdriver.Firefox
     wait: WebDriverWait
 
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
-        cls.selenium = WebDriver()
+        cls.selenium = webdriver.Firefox()
         cls.selenium.implicitly_wait(5)
 
     @classmethod
