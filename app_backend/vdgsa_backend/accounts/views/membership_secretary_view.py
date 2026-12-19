@@ -160,6 +160,7 @@ class AllUsersSpreadsheetView(LoginRequiredMixin, UserPassesTestMixin, View):
             'Notes',
 
             'Do Not Email',
+            'Do Not Send Paper Mail',
             'Include Name in Membership Directory',
             'Include Email in Membership Directory',
             'Include Address in Membership Directory',
