@@ -170,6 +170,7 @@ class UserProfileFormUI(SeleniumTestCaseBase):
         self.login_as(self.user)
 
         self.do_checkbox_toggle_test('#id_do_not_email', False)
+        self.do_checkbox_toggle_test('#id_do_not_send_paper_mail', False)
         self.do_checkbox_toggle_test('#id_include_name_in_membership_directory', True)
         self.do_checkbox_toggle_test('#id_include_email_in_membership_directory', True)
         self.do_checkbox_toggle_test('#id_include_address_in_membership_directory', True)
