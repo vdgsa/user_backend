@@ -43,7 +43,7 @@ The secrets files and environment variables set here apply to the development st
 
 #### Configure a Stripe Sandbox
 In the stripe dashboard, create a sandbox (we're allowed 5, so double check that we have enough left).
-The Stripe CLI in the dev stack is configured to listen for checkout.session.completed events and forward them to our django app endpoints:
+The Stripe CLI in the dev stack is configured to listen for all events and forward them to our django app endpoints:
 - `/accounts/stripe_webhook/`
 - `/stripe_emails/send_officer_emails/`
 
