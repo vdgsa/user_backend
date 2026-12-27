@@ -117,7 +117,7 @@ docker exec -it vdgsa_django bash -c "cat $(tail -n 1 $(ls -1 /usr/src/app/email
 
 To create a superuser (has all permissions):
 ```
-DEPLOYMENT_MODE=unit_test pipenv run ./manage.py
+DEPLOYMENT_MODE=unit_test pipenv run ./manage.py createsuperuser
 ```
 
 Note: You can set specific user permissions through the django admin site at <http://localhost:1680/admin>.
