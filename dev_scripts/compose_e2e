@@ -1,0 +1,1 @@
+NGINX_PORT=1681 docker compose -f $(dirname $(realpath "$0"))/../deployment/dev/docker-compose.yml -p vdgsa-e2e $@

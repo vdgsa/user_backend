@@ -5,7 +5,7 @@ services:
     image: nginx:latest
     restart: unless-stopped
     ports:
-      - "1680:80"
+      - "${NGINX_PORT:-1680}:80"
 
     build:
       dockerfile_inline: |
@@ -34,8 +34,8 @@ services:
       dockerfile: ../deployment/dev/Dockerfile-django
       args:
         - DEPLOYMENT_MODE=dev
-    ports:
-      - "127.0.0.1:8080:8000"
+    expose:
+      - "8000"
     command: |
       gunicorn --reload vdgsa_backend.wsgi:application --bind 0.0.0.0:8000 --error-logfile=- --access-logfile=-
     environment:
