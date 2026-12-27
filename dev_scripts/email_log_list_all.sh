@@ -1,1 +1,1 @@
-docker exec -it vdgsa_django bash -c 'ls -1 email_logs'
+$(dirname $(realpath "$0"))/compose_dev exec -it django ls -1 email_logs

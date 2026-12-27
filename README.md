@@ -105,13 +105,15 @@ If any additional events need to be forwarded, add them to the stripe-cli comman
 
 ### How the Dev Stack Sends Emails
 
-The development stack will write the contents of any emails it would send to the directory `/usr/src/app/emails.log` in the `vdgsa_django` container.
-The filename is configured in `vdgsa_backend/settings.py`.
+The development stack will write the contents of any emails it would send to the directory `/usr/src/app/email_logs` in the `vdgsa_django` container.
+The directory name is configured in `vdgsa_backend/settings.py`.
 
 To print the most email file:
 ```
-docker exec -it vdgsa_django bash -c "cat $(tail -n 1 $(ls -1 /usr/src/app/emails.log))"
+./dev_scripts/email_log_print_most_recent.sh
 ```
+
+In `dev_scripts`, there are several other shortcut scripts for interacting with logged emails.
 
 ### Creating a User Account for Development
 

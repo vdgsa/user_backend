@@ -4,7 +4,6 @@ services:
   nginx:
     image: nginx:latest
     restart: unless-stopped
-    container_name: vdgsa_nginx
     ports:
       - "1680:80"
 
@@ -26,7 +25,6 @@ services:
           action: rebuild
 
   django:
-    container_name: vdgsa_django
     restart: unless-stopped
     build:
       # Set the build context to the top-level directory of the repo.
@@ -63,7 +61,6 @@ services:
           action: restart
 
   postgres:
-    container_name: vdgsa_postgres
     restart: unless-stopped
     image: postgres:17
     expose:

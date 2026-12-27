@@ -3,4 +3,4 @@ if test "$#" -ne 1; then
     exit 1
 fi
 
-docker exec -it vdgsa_django bash -c "cat email_logs/$1"
+$(dirname $(realpath "$0"))/compose_dev exec -it django cat email_logs/$1
