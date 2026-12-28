@@ -148,3 +148,6 @@ deployment/**/volumes
 
 # mac files
 .DS_Store
+
+*.sublime-project
+*.sublime-workspace

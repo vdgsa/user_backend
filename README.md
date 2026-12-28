@@ -143,6 +143,16 @@ Note: We have been lax in running these. Expect errors.
 ./dev_scripts/test.sh
 ```
 
+### Set Up and Run End-to-end Tests
+
+```
+./dev_scripts/compose_e2e build
+./dev_scripts/compose_e2e up -d
+./dev_scripts/compose_e2e exec -it django python3 manage.py migrate
+cd e2e_tests
+./run_pytest.sh
+```
+
 ## Generating and Applying Django DB Migrations
 Whenever you add/alter/remove DB Models, run the following to generate migration files:
 ```

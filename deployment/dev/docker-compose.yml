@@ -5,7 +5,7 @@ services:
     image: nginx:latest
     restart: unless-stopped
     ports:
-      - "${NGINX_PORT:-1680}:80"
+      - "127.0.0.1:${NGINX_PORT:-1680}:80"
 
     build:
       dockerfile_inline: |
@@ -65,6 +65,8 @@ services:
     image: postgres:17
     expose:
       - "5432"
+    ports:
+      - "127.0.0.1:${POSTGRES_LOCAL_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     environment:

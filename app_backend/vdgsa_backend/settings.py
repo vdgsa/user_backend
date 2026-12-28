@@ -22,7 +22,9 @@ from django.urls.base import reverse_lazy
 _deployment_mode = os.environ.get('DEPLOYMENT_MODE')
 if _deployment_mode is not None:
     _deployment_mode = _deployment_mode.strip()
-_allowed_deployment_modes = ['prod', 'dev', 'unit_test']
+# Note: "containerless" is a new alias for "unit_test" that better describes
+# its use cases.
+_allowed_deployment_modes = ['prod', 'dev', 'unit_test', 'containerless']
 if _deployment_mode not in _allowed_deployment_modes:
     raise ValueError(
         'DEPLOYMENT_MODE environment var must be one of: '
@@ -33,7 +35,8 @@ if _deployment_mode not in _allowed_deployment_modes:
 def get_docker_secret(secret_name: str) -> str:
     secret_file = (
         f'{BASE_DIR.parent}/deployment/dev/secrets/{secret_name}'
-        if _deployment_mode == 'unit_test' else f'/run/secrets/{secret_name}'
+        if _deployment_mode in ['containerless', 'unit_test']
+        else f'/run/secrets/{secret_name}'
     )
     if not os.path.isfile(secret_file):
         raise FileNotFoundError(f'Secret file "{secret_file}" not found.')
@@ -47,7 +50,7 @@ def get_docker_secret(secret_name: str) -> str:
 if _deployment_mode == 'prod':
     RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC_KEY')
     RECAPTCHA_PRIVATE_KEY = get_docker_secret('recaptcha_private_key')
-elif _deployment_mode in ['dev', 'unit_test']:
+elif _deployment_mode in ['dev', 'containerless', 'unit_test']:
     # Needed for versions of django-recaptcha newer than version 2
     # https://pypi.org/project/django-recaptcha/#local-development-and-functional-testing
     SILENCED_SYSTEM_CHECKS = ['django_recaptcha.recaptcha_test_key_error']
@@ -66,7 +69,7 @@ STRIPE_PUBLIC_KEY = os.environ.get('STRIPE_PUBLIC_KEY')
 SECRET_KEY = get_docker_secret('django_app_secret_key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = _deployment_mode in ['dev', 'unit_test']
+DEBUG = _deployment_mode in ['dev', 'containerless', 'unit_test']
 
 if _deployment_mode == 'dev':
     ALLOWED_HOSTS: List[str] = ['*']
@@ -159,18 +162,21 @@ DATABASES = {
         'NAME': {
             'prod': 'postgres',
             'dev': 'vdgsa_postgres',
+            'containerless': 'vdgsa_postgres',
             'unit_test': 'vdgsa_postgres',  # set in dev_scripts/start_postgres.sh
         }[_deployment_mode],
         'USER': 'postgres',
         'PASSWORD': {
             'prod': get_docker_secret('postgres_password'),
             'dev': get_docker_secret('postgres_password'),
+            'containerless': 'postgres',
             'unit_test': 'postgres',  # set in dev_scripts/start_postgres.sh
         }[_deployment_mode],
         'HOST': {
             'prod': 'postgres',
             'dev': 'postgres',
-            'unit_test': 'localhost'
+            'containerless': 'localhost',
+            'unit_test': 'localhost',
         }[_deployment_mode],
         'PORT': '5432'
     }
