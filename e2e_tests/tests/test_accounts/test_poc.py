@@ -27,9 +27,6 @@ def test_register_and_purchase_membership(page: Page):
 
     password = 'alsjdfhawluerhalskjhdflkas'
 
-    # Go to the registration page, enter an email
-    page.goto(shared.url('/accounts/register/'))
-
     page.goto(shared.url(""))
     page.get_by_role("link", name="Create an Account").click()
     page.get_by_role("textbox", name="Email").fill(email)

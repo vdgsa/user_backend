@@ -1,0 +1,47 @@
+name: E2E Tests
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.10'
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        sudo apt install pipenv
+        cd e2e_tests
+        pipenv sync --dev
+        pipenv run playwright install --with-deps
+    - name: Populate secrets
+      run: |
+        mkdir -p deployment/dev/secrets
+        echo "STRIPE_PUBLIC_KEY=${{ secrets.STRIPE_PUBLIC_KEY }}" > deployment/dev/.env
+        echo "not_a_real_password" > deployment/dev/secrets/postgres_password
+        echo "${{ secrets.STRIPE_PRIVATE_KEY }}" > deployment/dev/secrets/stripe_private_key
+        echo "jahslfkehaflksjdf" > deployment/dev/secrets/django_app_secret_key
+    - name: Build and start the application stack
+      run: |
+        ./dev_scripts/compose_e2e build
+        ./dev_scripts/compose_e2e pull
+        ./dev_scripts/compose_e2e up -d
+        # HACK
+        sleep 10
+        docker ps
+    - name: Run e2e tests
+      run: |
+        cd e2e_tests
+        ./run_pytest.sh
+    - name: wat
+      run: ls e2e_tests/test-results
+    - uses: actions/upload-artifact@v5
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-traces
+        path: e2e_tests/test-results/

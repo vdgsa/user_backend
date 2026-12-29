@@ -5,4 +5,4 @@ $(dirname $(realpath "$0"))/../dev_scripts/compose_e2e \
 
 # POSTGRES_LOCAL_PORT must be set to the same value here and in
 # dev_scripts/compose_e2e
-DEPLOYMENT_MODE=none POSTGRES_LOCAL_PORT=5434 pipenv run pytest -vv -rA $*
+DEPLOYMENT_MODE=none POSTGRES_LOCAL_PORT=5434 pipenv run pytest --screenshot only-on-failure --full-page-screenshot -vv -rA --capture=tee-sys $*
