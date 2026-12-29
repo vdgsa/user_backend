@@ -5,6 +5,7 @@ services:
     image: nginx:latest
     restart: unless-stopped
     ports:
+      # See https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/
       - "127.0.0.1:${NGINX_PORT:-1680}:80"
 
     build:
@@ -66,6 +67,10 @@ services:
     expose:
       - "5432"
     ports:
+      # See https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/
+      # We set 5433 as the default port so that the regular dev stack
+      # won't have a port collision with
+      # 5432 used for the unit test DB or 5434 used for the e2e stack
       - "127.0.0.1:${POSTGRES_LOCAL_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data

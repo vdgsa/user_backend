@@ -12,14 +12,14 @@ os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE","true")
 @pytest.fixture(scope='session')
 def django_db_setup():
     from django.conf import settings
+
+    print(settings.DATABASES['default'])
+
     # Prevent creation of test database, use the one
     # running in the e2e docker stack instead.
-    # This name should match the name used in
-    # "dev" mode in the django settings module.
     settings.DATABASES['default'] |= {
-        'NAME': 'vdgsa_postgres',
-        # This port should match the value of
-        # POSTGRES_LOCAL_PORT set in run_pytest.sh
-        'PORT': '5434',
+        # We need the password set in the e2e
         'PASSWORD': get_docker_secret('postgres_password'),
     }
+
+    print(settings.DATABASES['default'])

@@ -3,4 +3,6 @@ set -e
 $(dirname $(realpath "$0"))/../dev_scripts/compose_e2e \
     exec -it django python3 manage.py migrate
 
-DEPLOYMENT_MODE=containerless pipenv run pytest -vv -rA $*
+# POSTGRES_LOCAL_PORT must be set to the same value here and in
+# dev_scripts/compose_e2e
+DEPLOYMENT_MODE=none POSTGRES_LOCAL_PORT=5434 pipenv run pytest -vv -rA $*

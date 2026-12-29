@@ -39,7 +39,7 @@ Note: `pipenv sync` installs needed packages but does not remove unneeded ones.
 
 ### Set Secrets & Application Public Keys
 
-The secrets files and environment variables set here apply to the development stack (`DEPLOYMENT_MODE=dev`) and unit test mode (`DEPLOYMENT_MODE=unit_test`).
+The secrets files and environment variables set here apply to the development stack (`DEPLOYMENT_MODE=dev`) and for tests/standalone tools (`DEPLOYMENT_MODE=none`).
 
 #### Configure a Stripe Sandbox
 In the stripe dashboard, create a sandbox (we're allowed 5, so double check that we have enough left).
@@ -119,7 +119,7 @@ In `dev_scripts`, there are several other shortcut scripts for interacting with 
 
 To create a superuser (has all permissions):
 ```
-DEPLOYMENT_MODE=unit_test pipenv run ./manage.py createsuperuser
+DEPLOYMENT_MODE=none pipenv run ./manage.py createsuperuser
 ```
 
 Note: You can set specific user permissions through the django admin site at <http://localhost:1680/admin>.
@@ -145,19 +145,31 @@ Note: We have been lax in running these. Expect errors.
 
 ### Set Up and Run End-to-end Tests
 
+#### Install Dependencies
+
 ```
-./dev_scripts/compose_e2e build
-./dev_scripts/compose_e2e up -d
-./dev_scripts/compose_e2e exec -it django python3 manage.py migrate
 cd e2e_tests
+pipenv sync --dev
+pipenv run playwright install
+```
+
+#### Build and start the E2E Stack
+
+```
+cd e2e_tests
+../dev_scripts/compose_e2e build
+../dev_scripts/compose_e2e up -d
 ./run_pytest.sh
 ```
+
+`run_pytest.sh` will pass additional command line arguments through to pytest/playwright.
+The playwright documentation includes a [list of arguments and their descriptions](https://playwright.dev/python/docs/test-runners).
 
 ## Generating and Applying Django DB Migrations
 Whenever you add/alter/remove DB Models, run the following to generate migration files:
 ```
 cd app_backend
-DEPLOYMENT_MODE=unit_test pipenv run ./manage.py makemigrations
+DEPLOYMENT_MODE=none pipenv run ./manage.py makemigrations
 ```
 
 To apply new migrations to your stack:
