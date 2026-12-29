@@ -1,5 +1,6 @@
 #! /bin/bash
 
+# NGINX_PORT must be set to the same value here and in e2e_tests/tests/shared.py:url
 # POSTGRES_LOCAL_PORT must be set to the same value here and in
 # e2e_tests/run_pytest.sh
-NGINX_PORT=1681 POSTGRES_LOCAL_PORT=5434 docker compose -f $(dirname $(realpath "$0"))/../deployment/dev/docker-compose.yml -p vdgsa-e2e $@
+NGINX_PORT=1681 POSTGRES_LOCAL_PORT=5434 DISABLE_CAPTCHA=true docker compose -f $(dirname $(realpath "$0"))/../deployment/dev/docker-compose.yml -p vdgsa-e2e $@

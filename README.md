@@ -119,7 +119,7 @@ In `dev_scripts`, there are several other shortcut scripts for interacting with 
 
 To create a superuser (has all permissions):
 ```
-DEPLOYMENT_MODE=none pipenv run ./manage.py createsuperuser
+./dev_scripts/managepy createsuperuser
 ```
 
 Note: You can set specific user permissions through the django admin site at <http://localhost:1680/admin>.
@@ -169,7 +169,7 @@ The playwright documentation includes a [list of arguments and their description
 Whenever you add/alter/remove DB Models, run the following to generate migration files:
 ```
 cd app_backend
-DEPLOYMENT_MODE=none pipenv run ./manage.py makemigrations
+./dev_scripts/managepy makemigrations
 ```
 
 To apply new migrations to your stack:
