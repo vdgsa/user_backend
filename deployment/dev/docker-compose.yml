@@ -41,6 +41,7 @@ services:
       gunicorn --reload vdgsa_backend.wsgi:application --bind 0.0.0.0:8000 --error-logfile=- --access-logfile=-
     environment:
       DEPLOYMENT_MODE: dev
+      DISABLE_CAPTCHA: ${DISABLE_CAPTCHA:-false}
     env_file: .env
     volumes:
       - ./volumes/media_root:/usr/src/uploads

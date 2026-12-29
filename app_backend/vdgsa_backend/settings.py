@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import List, Literal, TypeAlias, cast, get_args
 import os
 
+from django.http import HttpRequest
 import stripe  # type: ignore
 from bleach.sanitizer import ALLOWED_ATTRIBUTES  # type: ignore
 from django.urls.base import reverse_lazy
@@ -81,6 +82,9 @@ SECRET_KEY = get_docker_secret('django_app_secret_key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = _deployment_mode in ['dev', 'none']
+
+# For e2e testing to work, we need to turn of the captcha completely.
+DISABLE_CAPTCHA = os.environ.get('DISABLE_CAPTCHA', '') == 'true'
 
 if _deployment_mode == 'dev':
     ALLOWED_HOSTS: List[str] = ['*']
@@ -166,7 +170,6 @@ WSGI_APPLICATION = 'vdgsa_backend.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/3.1/ref/settings/#databases
-print(os.environ.get('POSTGRES_DB'), os.environ.get('POSTGRES_PASSWORD'))
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
