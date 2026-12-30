@@ -38,8 +38,6 @@ jobs:
       run: |
         cd e2e_tests
         ./run_pytest.sh
-    - name: wat
-      run: ls e2e_tests/test-results
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
