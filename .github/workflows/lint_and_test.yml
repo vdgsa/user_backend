@@ -1,4 +1,4 @@
-name: E2E Tests
+name: Lint & Test
 on:
   workflow_dispatch:
   pull_request:
@@ -16,7 +16,9 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         sudo apt install pipenv
-        cd e2e_tests
+        cd app_backend
+        pipenv sync --dev
+        cd ../e2e_tests
         pipenv sync --dev
         pipenv run playwright install --with-deps
     - name: Lint the e2e tests
@@ -37,6 +39,11 @@ jobs:
         # HACK
         sleep 10
         docker ps
+    - name: Run unit tests
+      run: |
+        ./dev_scripts/start_postgres.sh
+        sleep 5
+        ./dev_scripts/test.sh
     - name: Run e2e tests
       run: |
         cd e2e_tests
