@@ -19,6 +19,10 @@ jobs:
         cd e2e_tests
         pipenv sync --dev
         pipenv run playwright install --with-deps
+    - name: Lint the e2e tests
+      run: |
+        cd e2e_tests
+        ./lint.sh
     - name: Populate secrets
       run: |
         mkdir -p deployment/dev/secrets

@@ -17,6 +17,8 @@ pytest = "9.2"
 playwright = "1.66"
 pytest-playwright = "0.10"
 pytest-django = "4.14"
+pyright = "*"
+black = "*"
 
 [packages]
 django = "<3.3"
