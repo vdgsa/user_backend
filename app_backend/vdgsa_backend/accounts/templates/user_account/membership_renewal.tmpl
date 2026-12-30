@@ -67,7 +67,16 @@
       Clicking "Checkout" will redirect you to Stripe. <br>
       Please enter your payment info there.
     </div>
-    <button type="submit" class="btn btn-primary">Checkout</button>
+    <!-- Button starts out disabled until event handler is attached
+         in user_account.html -->
+    <button
+      type="submit"
+      id="purchase-subscription-checkout-button"
+      class="btn btn-primary"
+      disabled
+    >
+      Checkout
+    </button>
     {% if user.subscription is not None %}
     <button
       id="hide-purchase-subscription"

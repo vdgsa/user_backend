@@ -158,7 +158,7 @@ pipenv run playwright install
 ```
 cd e2e_tests
 ../dev_scripts/compose_e2e build
-../dev_scripts/compose_e2e up -d
+../dev_scripts/compose_e2e watch
 ./run_pytest.sh
 ```
 

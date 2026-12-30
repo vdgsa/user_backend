@@ -64,11 +64,7 @@ $compose_e2e exec django cat email_logs/$most_recent
     page.get_by_role("button", name="Sign In").click()
 
     # Purchase membership
-
-    # Wait for the form submit handler to be attached.
-    # This is a very brittle way to do this, so don't make a habit of it.
-    page.wait_for_timeout(1000)
-    page.get_by_role("button", name="Checkout").click()
+    page.get_by_role("button", name="Checkout").click();
     page.wait_for_url("https://checkout.stripe.com/**")
     page.get_by_role("textbox", name="Card number").click()
     page.get_by_role("textbox", name="Card number").fill("4242 4242 4242 4242")
