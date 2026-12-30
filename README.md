@@ -165,6 +165,16 @@ cd e2e_tests
 `run_pytest.sh` will pass additional command line arguments through to pytest/playwright.
 The playwright documentation includes a [list of arguments and their descriptions](https://playwright.dev/python/docs/test-runners).
 
+#### Writing e2e tests with playwright codegen
+
+Playwright has a feature where you can click through the UI, and playwright will record your actions as code.
+Start this mode by running:
+```
+pipenv run playwright codegen http://localhost:1681
+```
+
+After clicking through and adding assertions, copy the code into your test file and clean it up.
+
 ## Generating and Applying Django DB Migrations
 Whenever you add/alter/remove DB Models, run the following to generate migration files:
 ```
