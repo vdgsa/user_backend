@@ -3,6 +3,7 @@ Contains forms and views involved in user account creation.
 """
 
 from django import forms
+from django.conf import settings
 from django.contrib.auth.forms import PasswordResetForm
 from django.http.request import HttpRequest
 from django.http.response import HttpResponse
@@ -33,7 +34,7 @@ class UserRegistrationForm(PasswordResetForm):
             initial='United States'
         )
 
-    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox)
+    captcha = ReCaptchaField(widget=ReCaptchaV2Checkbox) if not settings.DISABLE_CAPTCHA else None
 
 
 class UserRegistrationView(View):

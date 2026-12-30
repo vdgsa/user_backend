@@ -1,0 +1,8 @@
+{
+    // "python.pythonPath": "/home/james/.local/share/virtualenvs/app_backend-K0reaTVt/bin/python",
+    "extraPaths": [
+        "../app_backend"
+    ],
+    "venvPath": "/home/james/.local/share/virtualenvs",
+    "venv": "app_backend-K0reaTVt"
+}

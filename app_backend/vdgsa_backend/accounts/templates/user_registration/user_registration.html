@@ -20,7 +20,9 @@
 
   {% include 'required_contact_info_form.tmpl' with form=form %}
 
+  {% if form.captcha is not None %}
   {% include 'utils/form_field.tmpl' with field=form.captcha %}
+  {% endif %}
   
   {% if username_taken %}
   <div id="username-taken-msg" class="my-4 text-danger">

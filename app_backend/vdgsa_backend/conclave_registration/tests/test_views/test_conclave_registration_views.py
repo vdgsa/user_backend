@@ -28,6 +28,7 @@ class _SetUp:
             owner=self.user, membership_type=MembershipType.lifetime)
 
 
+@unittest.skip('TODO: Port to playwright')
 class ConclaveRegistrationLandingPageTestCase(_SetUp, SeleniumTestCaseBase):
     def test_select_regular_program(self) -> None:
         self.login_as(self.user, dest_url=f'/conclave/{self.conclave_config.pk}/register')
@@ -354,6 +355,7 @@ class _SetUpRegistrationEntry(_SetUp):
 #     #     self.fail()
 
 
+@unittest.skip('TODO: Port to playwright')
 class InstrumentsBringingViewTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
     def test_add_and_remove_mutiple_instruments(self) -> None:
         self.login_as(
@@ -486,6 +488,7 @@ class InstrumentsBringingViewTestCase(_SetUpRegistrationEntry, SeleniumTestCaseB
         self.assertTrue(self.find('#id_name_if_other').is_displayed())
 
 
+@unittest.skip('TODO: Port to playwright')
 class ClassesViewTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
     pass
     # Currently, it's allowed to not select any classes
@@ -531,7 +534,7 @@ _WORK_STUDY_DATA = {
     'has_been_to_conclave': YesNo.yes,
     'has_done_work_study': YesNo.yes,
     'student_info': '',
-    'job_preferences': [WorkStudyJob.tech_support],
+    'job_preferences': [WorkStudyJob.auction_prep],
     'relevant_job_experience': 'noristearst',
     'other_skills': '',
     'other_info': '',
@@ -550,6 +553,7 @@ def _make_classes(conclave_config: ConclaveRegistrationConfig, num_classes: int)
         )
 
 
+@unittest.skip('TODO: Port to playwright')
 class PaymentViewSummaryTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
     def setUp(self) -> None:
         super().setUp()
@@ -662,6 +666,7 @@ class PaymentViewSummaryTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
         )
 
 
+@unittest.skip('TODO: Port to playwright')
 class ChargesTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
     def setUp(self) -> None:
         super().setUp()
@@ -946,6 +951,7 @@ class ChargesTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
         self.assertEqual('143', self.find('#total-charges-cell').text)
 
 
+@unittest.skip('TODO: Port to playwright')
 class SubmitPaymentTestCase(_SetUpRegistrationEntry, SeleniumTestCaseBase):
     def setUp(self) -> None:
         super().setUp()

@@ -16,7 +16,7 @@
 
 <div class="mt-4" id="login-info-wrapper">
   <h2>Login Info</h2>
-  <div><b>Email</b></div>
+  <div><label for="current-username"><b>Email</b></label></div>
   <div class="row mb-2">
     <div class="col-sm-6">
       <div class="input-group input-group-sm">
@@ -141,8 +141,7 @@
 
     let purchase_subscription_form = $('#purchase-subscription-form');
     purchase_subscription_form.on('submit', on_purchase_subscription_form_submit);
-
-
+    reenable_form_buttons(purchase_subscription_form);
 
     const countrySelect = document.getElementById('id_address_country');
     const subdivisionSelect = document.getElementById('id_address_state');
@@ -181,7 +180,6 @@
     });
 
     countrySelect.dispatchEvent( new Event('change'));
-
   });
 </script>
 

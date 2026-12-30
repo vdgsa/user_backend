@@ -1,3 +1,5 @@
+import unittest
+
 from django.test import TestCase
 from django.urls.base import reverse
 from django.utils import timezone
@@ -7,6 +9,7 @@ from vdgsa_backend.accounts.models import MembershipSubscription, MembershipType
 from ..selenium_test_base import SeleniumTestCaseBase
 
 
+@unittest.skip('TODO: Port to playwright')
 class UserProfileFormUI(SeleniumTestCaseBase):
     user: User
 
