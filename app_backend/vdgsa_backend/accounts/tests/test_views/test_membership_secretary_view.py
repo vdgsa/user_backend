@@ -2,6 +2,7 @@ import csv
 import tempfile
 import time
 from typing import List, Protocol, Sequence
+import unittest
 
 from django.contrib.auth.models import Permission
 from django.test.testcases import TestCase
@@ -17,6 +18,7 @@ from vdgsa_backend.templatetags.filters import format_datetime_impl
 from .selenium_test_base import SeleniumTestCaseBase
 
 
+@unittest.skip('TODO: Port to playwright')
 class AddUserTestCase(SeleniumTestCaseBase):
     def test_membership_secretary_sees_add_user_link(self) -> None:
         membership_secretary = self.make_membership_secretary()
@@ -195,6 +197,7 @@ def _test_data_init(test_obj: _TestData) -> None:
     test_obj.users[7].refresh_from_db()
 
 
+@unittest.skip('TODO: Port to playwright')
 class MembershipSecretaryDashboardUITestCase(SeleniumTestCaseBase):
     users: List[User]
     num_users: int

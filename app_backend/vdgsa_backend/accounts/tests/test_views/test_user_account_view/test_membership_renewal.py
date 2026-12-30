@@ -2,6 +2,7 @@ import json
 import time
 from typing import Final
 from unittest import mock
+import unittest
 
 from django.conf import settings
 from django.core import mail
@@ -132,6 +133,7 @@ class MembershipRenewalLogicTestCase(TestCase):
         )
 
 
+@unittest.skip('TODO: Port to playwright')
 class MembershipUITestCase(SeleniumTestCaseBase):
     def setUp(self) -> None:
         super().setUp()

@@ -1,5 +1,6 @@
 import time
 from unittest import mock
+import unittest
 
 from django.contrib.auth.models import Permission
 from django.core import mail
@@ -14,6 +15,7 @@ from vdgsa_backend.accounts.models import (
 from ..selenium_test_base import SeleniumTestCaseBase
 
 
+@unittest.skip('TODO: Port to playwright')
 class ChangeEmailUITestCase(SeleniumTestCaseBase):
     user: User
 

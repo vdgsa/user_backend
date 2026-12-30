@@ -1,3 +1,5 @@
+import unittest
+
 from django.core import mail
 from selenium.common.exceptions import NoSuchElementException  # type: ignore
 
@@ -6,6 +8,7 @@ from vdgsa_backend.accounts.models import MembershipSubscription, MembershipType
 from .selenium_test_base import SeleniumTestCaseBase
 
 
+@unittest.skip('TODO: Port to playwright')
 class RegistrationAndLoginUITestCase(SeleniumTestCaseBase):
     def test_register_and_login(self) -> None:
         email = 'zomg_email@wat.com'

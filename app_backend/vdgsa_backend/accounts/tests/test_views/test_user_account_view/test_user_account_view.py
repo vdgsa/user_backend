@@ -1,4 +1,5 @@
 import time
+import unittest
 
 from django.utils import timezone
 from selenium.common.exceptions import NoSuchElementException  # type: ignore
@@ -8,6 +9,7 @@ from vdgsa_backend.accounts.models import MembershipSubscription, MembershipType
 from ..selenium_test_base import SeleniumTestCaseBase
 
 
+@unittest.skip('TODO: Port to playwright')
 class AccountsProfileUITestCase(SeleniumTestCaseBase):
     def setUp(self) -> None:
         super().setUp()
